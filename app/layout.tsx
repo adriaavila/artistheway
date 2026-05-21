@@ -17,16 +17,16 @@ const inter = Inter({
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://art.servicioscreativos.online"),
-  title: "Artistheway — Project Payments by Servicios Creativos",
+  title: "Artistheway — Project Payments by Creativv",
   description:
-    "A beautiful way to pay for your project. Secure Stripe payments for digital art, apps, automations, AI systems, landing pages, and creative work by Servicios Creativos.",
+    "A beautiful way to pay for your project. Secure Stripe payments for digital art, apps, automations, AI systems, landing pages, and creative work by Creativv.",
   alternates: {
     canonical: "https://art.servicioscreativos.online",
   },
   openGraph: {
-    title: "Artistheway — Project Payments by Servicios Creativos",
+    title: "Artistheway — Project Payments by Creativv",
     description:
-      "Project Payments by Servicios Creativos. Secure Stripe payments for digital art, apps, automations, AI systems, landing pages, and creative work.",
+      "Project Payments by Creativv. Secure Stripe payments for digital art, apps, automations, AI systems, landing pages, and creative work.",
     url: "https://art.servicioscreativos.online",
     siteName: "Artistheway",
     type: "website",
@@ -35,15 +35,15 @@ export const metadata: Metadata = {
         url: "/images/artistheway-hero-bg.png",
         width: 1600,
         height: 900,
-        alt: "Project Payments by Servicios Creativos",
+        alt: "Project Payments by Creativv",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Artistheway — Project Payments by Servicios Creativos",
+    title: "Artistheway — Project Payments by Creativv",
     description:
-      "A beautiful way to pay for your project. Secure Stripe payments by Servicios Creativos.",
+      "A beautiful way to pay for your project. Secure Stripe payments by Creativv.",
     images: ["/images/artistheway-hero-bg.png"],
   },
   icons: {

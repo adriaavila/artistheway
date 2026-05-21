@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" role="img" aria-label="Viñedo al amanecer">
+  <defs>
+    <linearGradient id="skyB" x1="0" x2="0" y1="0" y2="1">
+      <stop offset="0" stop-color="#f7d3a3"/>
+      <stop offset="0.45" stop-color="#f0a085"/>
+      <stop offset="1" stop-color="#b4607a"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="800" fill="url(#skyB)"/>
+  <!-- sun -->
+  <circle cx="540" cy="240" r="100" fill="#f6e4a1"/>
+  <circle cx="540" cy="240" r="60" fill="#f9c66e"/>
+  <!-- distant mountains -->
+  <path d="M0 360 L160 260 L260 310 L380 230 L520 290 L640 240 L800 300 L800 460 L0 460 Z" fill="#5a3a6e" opacity="0.7"/>
+  <path d="M0 400 L120 340 L220 380 L340 320 L500 380 L640 340 L800 380 L800 500 L0 500 Z" fill="#2d4a4f"/>
+  <!-- vineyard rows perspective -->
+  <g>
+    <rect x="0" y="460" width="800" height="340" fill="#5fa157"/>
+    <g fill="#2c6433">
+      <path d="M0 800 L120 460 L160 460 L80 800 Z"/>
+      <path d="M180 800 L260 460 L300 460 L260 800 Z"/>
+      <path d="M360 800 L380 460 L420 460 L440 800 Z"/>
+      <path d="M540 800 L490 460 L530 460 L620 800 Z"/>
+      <path d="M720 800 L600 460 L640 460 L800 800 Z"/>
+    </g>
+    <g fill="#a76f3d" opacity="0.5">
+      <path d="M0 800 L60 540 L100 540 L40 800 Z"/>
+      <path d="M260 800 L320 540 L360 540 L320 800 Z"/>
+      <path d="M520 800 L460 540 L500 540 L580 800 Z"/>
+    </g>
+  </g>
+  <!-- distant village -->
+  <g transform="translate(80 380)">
+    <rect width="36" height="46" fill="#f4ead2"/>
+    <polygon points="0,0 18,-14 36,0" fill="#c8462f"/>
+    <rect x="44" width="30" height="46" fill="#ecd4a2"/>
+    <polygon points="44,0 59,-12 74,0" fill="#a83a26"/>
+    <rect x="84" width="40" height="46" fill="#ffffff"/>
+    <polygon points="84,0 104,-16 124,0" fill="#c8462f"/>
+  </g>
+  <!-- abstract corner -->
+  <rect x="0" y="0" width="120" height="16" fill="#ffffff" opacity="0.8"/>
+  <rect x="0" y="22" width="60" height="10" fill="#ffffff" opacity="0.55"/>
+</svg>

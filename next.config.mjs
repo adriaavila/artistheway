@@ -62,7 +62,7 @@ const nextConfig = {
         permanent: false,
       },
       {
-        source: "/checkout/:path*",
+        source: "/checkout",
         destination: "/#payment-options",
         permanent: false,
       },

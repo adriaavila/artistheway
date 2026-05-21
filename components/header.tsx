@@ -1,24 +1,30 @@
 import Link from "next/link"
+import Image from "next/image"
 import { ArrowUpRight, Menu } from "lucide-react"
 
 const navItems = [
-  { label: "Página principal", href: "https://servicioscreativos.online" },
-  { label: "Opciones de pago", href: "#payment-options" },
-  { label: "Cómo funciona", href: "#how-it-works" },
-  { label: "Pago personalizado", href: "#custom-payment" },
+  { label: "Galería", href: "/#payment-options" },
+  { label: "Cómo funciona", href: "/#how-it-works" },
+  { label: "Pagos freelance", href: "/freelance" },
+  { label: "Estudio", href: "https://servicioscreativos.online" },
 ]
 
 export function Header() {
   return (
     <header className="sticky top-0 z-50 border-b border-[#c9c0ad] bg-[#f6f1e6]/92 backdrop-blur-xl">
       <div className="mx-auto flex max-w-[1500px] items-center justify-between gap-4 px-5 py-3 md:px-8">
-        <Link href="/" className="flex min-w-0 items-center gap-3" aria-label="Artistheway por Servicios Creativos">
-          <span className="grid size-11 shrink-0 place-items-center border-r border-[#1f321f]/35 pr-3 font-serif text-3xl leading-none text-[#142815]">
-            SC
-          </span>
-          <span className="min-w-0">
+        <Link href="/" className="flex min-w-0 items-center gap-3" aria-label="Artistheway por Creativv">
+          <Image
+            src="/images/artistheway-logo.png"
+            alt="Artistheway"
+            width={44}
+            height={44}
+            priority
+            className="size-11 shrink-0 object-contain"
+          />
+          <span className="min-w-0 border-l border-[#1f321f]/30 pl-3">
             <span className="block font-serif text-2xl leading-none text-[#142815] md:text-3xl">Artistheway</span>
-            <span className="block text-xs leading-5 text-[#344232]">por Servicios Creativos</span>
+            <span className="block text-xs leading-5 text-[#344232]">por Creativv</span>
           </span>
         </Link>
 
@@ -31,8 +37,8 @@ export function Header() {
         </nav>
 
         <div className="hidden items-center gap-3 md:flex">
-          <a href="#payment-options" className="studio-button studio-button--solid">
-            <span>Pagar con Stripe</span>
+          <a href="/#payment-options" className="studio-button studio-button--solid">
+            <span>Ver galería</span>
             <ArrowUpRight className="size-4" aria-hidden="true" />
           </a>
         </div>
@@ -49,8 +55,8 @@ export function Header() {
                   {item.label}
                 </Link>
               ))}
-              <a href="#payment-options" className="studio-button studio-button--solid mt-2 w-full">
-                <span>Pagar con Stripe</span>
+              <a href="/#payment-options" className="studio-button studio-button--solid mt-2 w-full">
+                <span>Ver galería</span>
                 <ArrowUpRight className="size-4" aria-hidden="true" />
               </a>
             </nav>

@@ -7,7 +7,7 @@ import { artProducts } from "@/lib/products"
 
 const mainSiteUrl = "https://servicioscreativos.online"
 const customPaymentHref =
-  "mailto:hola@creativv.studio?subject=Solicitud%20de%20link%20Stripe%20personalizado&body=Hola%20Servicios%20Creativos%2C%20quiero%20solicitar%20un%20link%20Stripe%20personalizado%20para%20mi%20proyecto."
+  "mailto:hola@creativv.studio?subject=Solicitud%20de%20link%20Stripe%20personalizado&body=Hola%20Creativv%2C%20quiero%20solicitar%20un%20link%20Stripe%20personalizado%20para%20mi%20proyecto."
 
 const trustPoints = [
   {
@@ -57,7 +57,7 @@ const faqs = [
   {
     question: "¿Hacen trabajos por encargo?",
     answer:
-      "Sí. Servicios Creativos diseña arte, apps, automatizaciones y landings a medida. Escríbenos para cotizar.",
+      "Sí. Creativv diseña arte, apps, automatizaciones y landings a medida. Escríbenos para cotizar.",
   },
   {
     question: "¿Dónde está el estudio principal?",

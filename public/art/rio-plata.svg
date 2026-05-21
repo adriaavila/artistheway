@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" role="img" aria-label="Río de plata">
+  <defs>
+    <linearGradient id="skyC" x1="0" x2="0" y1="0" y2="1">
+      <stop offset="0" stop-color="#cfd9e8"/>
+      <stop offset="0.6" stop-color="#a8c2d3"/>
+      <stop offset="1" stop-color="#8aa3b6"/>
+    </linearGradient>
+    <linearGradient id="riverC" x1="0" x2="1" y1="0" y2="0">
+      <stop offset="0" stop-color="#d6dcde"/>
+      <stop offset="0.5" stop-color="#a3bac7"/>
+      <stop offset="1" stop-color="#6a8597"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="800" fill="url(#skyC)"/>
+  <!-- mountains -->
+  <path d="M0 320 L120 220 L240 290 L360 200 L500 280 L620 220 L800 300 L800 420 L0 420 Z" fill="#4a3565" opacity="0.85"/>
+  <path d="M0 380 L160 300 L320 360 L460 290 L600 360 L740 310 L800 340 L800 460 L0 460 Z" fill="#2c4255"/>
+  <!-- left hills with vineyards -->
+  <path d="M0 460 L0 800 L380 800 L420 480 L240 440 L100 480 Z" fill="#436b3d"/>
+  <g fill="none" stroke="#1f3d24" stroke-width="5">
+    <path d="M40 800 L100 480"/>
+    <path d="M140 800 L180 470"/>
+    <path d="M240 800 L260 470"/>
+    <path d="M340 800 L340 480"/>
+  </g>
+  <!-- right hills -->
+  <path d="M460 470 L520 440 L660 460 L800 430 L800 800 L500 800 Z" fill="#5b813d"/>
+  <g fill="none" stroke="#2a4a23" stroke-width="5">
+    <path d="M520 800 L520 460"/>
+    <path d="M620 800 L630 450"/>
+    <path d="M720 800 L730 440"/>
+  </g>
+  <!-- river -->
+  <path d="M380 460 Q420 600 440 720 L460 800 L380 800 L340 720 Q340 600 380 460 Z" fill="url(#riverC)"/>
+  <!-- village on left bank -->
+  <g transform="translate(140 420)">
+    <rect width="30" height="40" fill="#ffffff"/>
+    <polygon points="0,0 15,-12 30,0" fill="#c8462f"/>
+    <rect x="36" width="40" height="40" fill="#f0d2a0"/>
+    <polygon points="36,0 56,-14 76,0" fill="#a83a26"/>
+    <rect x="82" width="34" height="40" fill="#ffffff"/>
+    <polygon points="82,0 99,-12 116,0" fill="#c8462f"/>
+  </g>
+  <!-- house cluster right -->
+  <g transform="translate(540 410)">
+    <rect width="40" height="44" fill="#e8a663"/>
+    <polygon points="0,0 20,-14 40,0" fill="#7a2718"/>
+    <rect x="48" width="36" height="44" fill="#ffffff"/>
+    <polygon points="48,0 66,-12 84,0" fill="#c8462f"/>
+  </g>
+  <!-- abstract bars -->
+  <rect x="660" y="40" width="120" height="14" fill="#ffffff" opacity="0.85"/>
+  <rect x="700" y="60" width="80" height="10" fill="#ffffff" opacity="0.6"/>
+</svg>

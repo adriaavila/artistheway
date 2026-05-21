@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" role="img" aria-label="Iglesia roja sobre el valle">
+  <defs>
+    <linearGradient id="skyA" x1="0" x2="0" y1="0" y2="1">
+      <stop offset="0" stop-color="#f4c8b0"/>
+      <stop offset="0.55" stop-color="#e9d6a9"/>
+      <stop offset="1" stop-color="#c9d6b6"/>
+    </linearGradient>
+    <linearGradient id="riverA" x1="0" x2="0" y1="0" y2="1">
+      <stop offset="0" stop-color="#cfd9d3"/>
+      <stop offset="1" stop-color="#7c93a3"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="800" fill="url(#skyA)"/>
+  <!-- mountains -->
+  <path d="M0 360 L120 250 L220 320 L340 230 L460 310 L580 240 L720 320 L800 280 L800 460 L0 460 Z" fill="#6a3b83" opacity="0.78"/>
+  <path d="M0 400 L160 320 L280 380 L420 300 L560 380 L700 320 L800 360 L800 480 L0 480 Z" fill="#3f5773"/>
+  <!-- vineyard fields -->
+  <g fill="none" stroke="#264a2c" stroke-width="6">
+    <path d="M0 520 L800 480"/>
+    <path d="M0 540 L800 500"/>
+    <path d="M0 560 L800 520"/>
+    <path d="M0 580 L800 540"/>
+    <path d="M0 600 L800 560"/>
+  </g>
+  <rect x="0" y="460" width="800" height="160" fill="#4a8a4a" opacity="0.55"/>
+  <rect x="0" y="500" width="800" height="120" fill="#3c7a4a" opacity="0.45"/>
+  <!-- river -->
+  <path d="M520 460 Q560 600 460 720 Q380 780 240 800 L800 800 L800 460 Z" fill="url(#riverA)"/>
+  <!-- church complex -->
+  <g transform="translate(70 360)">
+    <rect x="0" y="60" width="240" height="200" fill="#c8462f"/>
+    <rect x="240" y="40" width="170" height="220" fill="#e7a64d"/>
+    <polygon points="0,60 120,0 240,60" fill="#8a2b1c"/>
+    <rect x="40" y="100" width="40" height="80" fill="#3a1410"/>
+    <rect x="160" y="100" width="40" height="80" fill="#3a1410"/>
+    <!-- tower -->
+    <rect x="260" y="-40" width="60" height="100" fill="#f2cf94"/>
+    <polygon points="255,-40 290,-90 325,-40" fill="#8a2b1c"/>
+    <rect x="280" y="-15" width="20" height="40" fill="#3a1410"/>
+    <!-- second tower -->
+    <rect x="340" y="-20" width="50" height="60" fill="#f2cf94"/>
+    <polygon points="335,-20 365,-60 395,-20" fill="#a83a26"/>
+  </g>
+  <!-- foreground blocks -->
+  <rect x="0" y="640" width="220" height="160" fill="#bd3030"/>
+  <rect x="160" y="700" width="180" height="100" fill="#2b5a3a"/>
+  <rect x="300" y="680" width="120" height="120" fill="#e6a747"/>
+  <rect x="380" y="730" width="120" height="70" fill="#84314a"/>
+  <!-- abstract sky strip -->
+  <rect x="40" y="40" width="120" height="14" fill="#ffffff" opacity="0.85"/>
+  <rect x="40" y="60" width="60" height="10" fill="#ffffff" opacity="0.6"/>
+</svg>

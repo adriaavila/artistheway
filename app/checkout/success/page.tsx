@@ -1,250 +1,145 @@
-"use client"
-
-import { useEffect, useState, useCallback } from "react"
-import { useSearchParams } from "next/navigation"
-import { Header } from "@/components/header"
-import { Footer } from "@/components/footer"
-import { Button } from "@/components/ui/button"
-import { CheckCircle, Package, Mail, ArrowRight, Download, Info, FileText, Printer } from "lucide-react"
-import { useCart } from "@/contexts/cart-context"
-import { DownloadButton } from "@/components/download-button"
 import Link from "next/link"
+import { CheckCircle2, XCircle, Clock } from "lucide-react"
+import { Footer } from "@/components/footer"
+import { Header } from "@/components/header"
+import { getStripe } from "@/lib/stripe"
 
-export default function CheckoutSuccessPage() {
-  const searchParams = useSearchParams()
-  const sessionId = searchParams.get("session_id")
-  const { clearCart } = useCart()
-  const [orderDetails, setOrderDetails] = useState<any>(null)
-  const [purchasedItems, setPurchasedItems] = useState<any[]>([])
+export const dynamic = "force-dynamic"
+export const runtime = "nodejs"
 
-  const fetchOrderDetails = useCallback(async (sessionId: string) => {
-    try {
-      const response = await fetch(`/api/order-details?session_id=${sessionId}`)
-      const data = await response.json()
-      
-      if (data.success) {
-        setOrderDetails(data.orderDetails)
-        setPurchasedItems(data.purchasedItems)
-      } else {
-        // Fallback to demo data if API fails
-        setOrderDetails({
-          id: sessionId,
-          email: "customer@example.com",
-        })
-        setPurchasedItems([
-          {
-            id: "1",
-            name: "Tarija Valley Sunset",
-            artist: "Ana Rodriguez",
-            category: "paintings",
-            image: "/andean-sunset-oil.png"
-          },
-          {
-            id: "2", 
-            name: "Vineyard Harvest Morning",
-            artist: "Carlos Mendoza",
-            category: "photography",
-            image: "/vineyard-runner.png"
-          }
-        ])
-      }
-    } catch (error) {
-      console.error('Error fetching order details:', error)
-      // Fallback to demo data
-      setOrderDetails({
-        id: sessionId,
-        email: "customer@example.com",
-      })
-      setPurchasedItems([
-        {
-          id: "1",
-          name: "Tarija Valley Sunset",
-          artist: "Ana Rodriguez",
-          category: "paintings",
-          image: "/andean-sunset-oil.png"
-        },
-        {
-          id: "2", 
-          name: "Vineyard Harvest Morning",
-          artist: "Carlos Mendoza",
-          category: "photography",
-          image: "/vineyard-runner.png"
+type Status = "succeeded" | "processing" | "failed" | "unknown"
+
+interface SearchParams {
+  payment_intent?: string
+  redirect_status?: string
+  session_id?: string
+}
+
+async function resolveStatus(params: SearchParams): Promise<{
+  status: Status
+  amount?: number
+  currency?: string
+  email?: string
+  id?: string
+}> {
+  const pi = params.payment_intent
+  if (!pi) {
+    if (params.redirect_status === "succeeded") return { status: "succeeded" }
+    return { status: "unknown" }
+  }
+
+  try {
+    const intent = await getStripe().paymentIntents.retrieve(pi, {
+      expand: ["latest_charge"],
+    })
+    const charge =
+      typeof intent.latest_charge === "string" ? null : intent.latest_charge
+    const status: Status =
+      intent.status === "succeeded"
+        ? "succeeded"
+        : intent.status === "processing"
+          ? "processing"
+          : "failed"
+    return {
+      status,
+      amount: intent.amount,
+      currency: intent.currency,
+      email: charge?.billing_details?.email ?? undefined,
+      id: intent.id,
+    }
+  } catch (err) {
+    console.error("[success] retrieve error:", err)
+    return { status: "unknown" }
+  }
+}
+
+export default async function CheckoutSuccessPage({
+  searchParams,
+}: {
+  searchParams: Promise<SearchParams>
+}) {
+  const params = await searchParams
+  const result = await resolveStatus(params)
+
+  const amountLabel =
+    result.amount != null && result.currency
+      ? `${(result.amount / 100).toLocaleString("en-US", {
+          style: "currency",
+          currency: result.currency.toUpperCase(),
+        })}`
+      : null
+
+  const { icon, title, message } = (() => {
+    switch (result.status) {
+      case "succeeded":
+        return {
+          icon: <CheckCircle2 className="size-12 text-[#294b2f]" aria-hidden="true" />,
+          title: "Pago confirmado",
+          message: "Gracias. Te escribiremos pronto para coordinar los detalles del proyecto.",
         }
-      ])
+      case "processing":
+        return {
+          icon: <Clock className="size-12 text-[#a07a2c]" aria-hidden="true" />,
+          title: "Pago en proceso",
+          message: "Tu pago se está procesando. Recibirás confirmación por correo.",
+        }
+      case "failed":
+        return {
+          icon: <XCircle className="size-12 text-red-700" aria-hidden="true" />,
+          title: "El pago no se completó",
+          message: "Puedes intentarlo nuevamente desde el link original.",
+        }
+      default:
+        return {
+          icon: <CheckCircle2 className="size-12 text-[#294b2f]" aria-hidden="true" />,
+          title: "Gracias",
+          message: "Si el pago se completó, recibirás confirmación por correo.",
+        }
     }
-  }, [])
-
-  useEffect(() => {
-    // Clear the cart after successful checkout
-    if (sessionId) {
-      clearCart()
-      fetchOrderDetails(sessionId)
-    }
-  }, [sessionId, clearCart, fetchOrderDetails])
+  })()
 
   return (
-    <div className="min-h-screen flex flex-col">
+    <div className="min-h-screen bg-[#f6f1e6] text-[#142815]">
       <Header />
-      <main className="flex-1">
-        <div className="container mx-auto px-4 py-8 md:py-16">
-          <div className="max-w-4xl mx-auto space-y-8">
-            {/* Success Header */}
-            <div className="text-center space-y-4">
-              <CheckCircle className="h-16 w-16 text-green-500 mx-auto" />
-              <h1 className="font-serif text-3xl md:text-4xl font-bold">Order Confirmed!</h1>
-              <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
-                Thank you for supporting Chapaco artists. Your high-resolution digital artworks are ready for download.
-              </p>
-            </div>
-
-            {orderDetails && (
-              <div className="bg-gradient-to-br from-slate-50 to-slate-100 rounded-2xl p-6 md:p-8 space-y-6">
-                <div className="text-center space-y-2">
-                  <h2 className="font-serif text-2xl font-semibold">Your Digital Downloads</h2>
-                  <p className="text-slate-600">
-                    Download your high-resolution artwork files below. Each file is print-ready and includes the artist's signature.
-                  </p>
-                </div>
-                
-                {purchasedItems.length > 0 && (
-                  <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                    {purchasedItems.map((item) => (
-                      <div key={item.id} className="bg-white rounded-xl p-6 space-y-4 shadow-sm border">
-                        <div className="flex items-start space-x-4">
-                          <img 
-                            src={item.image} 
-                            alt={item.name}
-                            className="w-20 h-20 rounded-lg object-cover flex-shrink-0"
-                          />
-                          <div className="flex-1 space-y-2">
-                            <h3 className="font-serif text-lg font-semibold">{item.name}</h3>
-                            <p className="text-slate-600">by {item.artist}</p>
-                            <span className="inline-block px-3 py-1 bg-slate-100 text-slate-700 rounded-full text-sm capitalize">
-                              {item.category}
-                            </span>
-                          </div>
-                        </div>
-                        
-                        <div className="space-y-3">
-                          <DownloadButton
-                            sessionId={sessionId || ''}
-                            productId={item.id}
-                            productName={item.name}
-                            artist={item.artist}
-                          />
-                          
-                          <div className="text-xs text-slate-500 space-y-1">
-                            <div className="flex items-center gap-2">
-                              <FileText className="h-3 w-3" />
-                              <span>High-resolution JPEG (300 DPI)</span>
-                            </div>
-                            <div className="flex items-center gap-2">
-                              <Printer className="h-3 w-3" />
-                              <span>Print-ready up to 24" x 36"</span>
-                            </div>
-                          </div>
-                        </div>
-                      </div>
-                    ))}
-                  </div>
-                )}
-
-                {/* Download Information */}
-                <div className="bg-white rounded-xl p-6 space-y-4">
-                  <h3 className="font-serif text-lg font-semibold flex items-center gap-2">
-                    <Info className="h-5 w-5 text-[#3e6b48]" />
-                    Download Information
-                  </h3>
-                  <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm text-slate-600">
-                    <div>
-                      <h4 className="font-semibold mb-1">File Format</h4>
-                      <p>High-resolution JPEG files (300 DPI) suitable for printing up to 24" x 36"</p>
-                    </div>
-                    <div>
-                      <h4 className="font-semibold mb-1">Usage Rights</h4>
-                      <p>Personal use only. Commercial licensing available upon request.</p>
-                    </div>
-                    <div>
-                      <h4 className="font-semibold mb-1">Download Access</h4>
-                      <p>Download links will be sent to your email for future access</p>
-                    </div>
-                    <div>
-                      <h4 className="font-semibold mb-1">Support</h4>
-                      <p>Need help? Contact us for technical support or licensing questions.</p>
-                    </div>
-                  </div>
-                </div>
-
-                {/* Order Details */}
-                <div className="bg-white rounded-xl p-6 space-y-4">
-                  <h3 className="font-serif text-lg font-semibold">Order Details</h3>
-                  <div className="space-y-2 text-sm">
-                    <p className="text-slate-600">
-                      <span className="font-semibold">Order ID:</span> <span className="font-mono">{sessionId}</span>
-                    </p>
-                    <p className="text-slate-600">
-                      <span className="font-semibold">Email:</span> {orderDetails.email}
-                    </p>
-                    <p className="text-slate-600">
-                      A confirmation email with download links has been sent to your email address for future access.
-                    </p>
-                  </div>
-                </div>
-              </div>
-            )}
-
-            {/* Next Steps */}
-            <div className="text-center space-y-6">
-              <h3 className="font-serif text-2xl font-semibold">What happens next?</h3>
-              <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-                <div className="space-y-3">
-                  <div className="flex items-center justify-center space-x-2">
-                    <Download className="h-6 w-6 text-[#3e6b48]" />
-                    <span className="font-semibold">Instant Download</span>
-                  </div>
-                  <p className="text-sm text-slate-600">
-                    Download your high-resolution artwork immediately after purchase.
-                  </p>
-                </div>
-
-                <div className="space-y-3">
-                  <div className="flex items-center justify-center space-x-2">
-                    <Mail className="h-6 w-6 text-[#6a3b83]" />
-                    <span className="font-semibold">Email Confirmation</span>
-                  </div>
-                  <p className="text-sm text-slate-600">
-                    You'll receive an order confirmation email with download links for future access.
-                  </p>
-                </div>
-
-                <div className="space-y-3">
-                  <div className="flex items-center justify-center space-x-2">
-                    <CheckCircle className="h-6 w-6 text-[#f2a65a]" />
-                    <span className="font-semibold">Print Ready</span>
-                  </div>
-                  <p className="text-sm text-slate-600">
-                    Files are high-resolution and ready for printing or digital display.
-                  </p>
-                </div>
-              </div>
-            </div>
-
-            {/* Continue Exploring */}
-            <div className="text-center space-y-4">
-              <h3 className="font-serif text-xl font-semibold">Continue Exploring</h3>
-              <p className="text-slate-600">
-                Discover more beautiful Chapaco art and support our talented artists.
-              </p>
-              <div className="flex flex-col gap-3 sm:flex-row sm:gap-4 justify-center">
-                <Button asChild size="lg" className="rounded-2xl bg-[#3e6b48] hover:bg-[#3e6b48]/90">
-                  <Link href="/shop">Continue Shopping</Link>
-                </Button>
-                <Button asChild variant="outline" size="lg" className="rounded-2xl">
-                  <Link href="/about">Learn About Our Artists</Link>
-                </Button>
-              </div>
-            </div>
+      <main className="mx-auto max-w-2xl px-5 py-20 md:px-8">
+        <div className="space-y-6 rounded-2xl border border-[#d8d0bf] bg-[#fbf7ee] p-8 md:p-12">
+          {icon}
+          <div className="space-y-3">
+            <h1 className="font-serif text-3xl leading-tight text-[#123018] md:text-4xl">
+              {title}
+            </h1>
+            <p className="text-sm leading-6 text-[#3f463d]">{message}</p>
           </div>
+
+          {(amountLabel || result.email || result.id) && (
+            <dl className="space-y-2 border-t border-[#d8d0bf] pt-5 text-sm text-[#3f463d]">
+              {amountLabel && (
+                <div className="flex justify-between gap-4">
+                  <dt className="text-xs uppercase tracking-[0.18em] text-[#66705e]">Monto</dt>
+                  <dd>{amountLabel}</dd>
+                </div>
+              )}
+              {result.email && (
+                <div className="flex justify-between gap-4">
+                  <dt className="text-xs uppercase tracking-[0.18em] text-[#66705e]">Correo</dt>
+                  <dd>{result.email}</dd>
+                </div>
+              )}
+              {result.id && (
+                <div className="flex justify-between gap-4">
+                  <dt className="text-xs uppercase tracking-[0.18em] text-[#66705e]">Referencia</dt>
+                  <dd className="font-mono text-xs">{result.id}</dd>
+                </div>
+              )}
+            </dl>
+          )}
+
+          <Link
+            href="/"
+            className="studio-button studio-button--outline inline-flex"
+          >
+            Volver al inicio
+          </Link>
         </div>
       </main>
       <Footer />
