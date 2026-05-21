@@ -3,7 +3,7 @@ import { ArrowUpRight, Check, LockKeyhole, Mail, ShieldCheck, Sparkles } from "l
 import { Footer } from "@/components/footer"
 import { Header } from "@/components/header"
 import { ProductCard } from "@/components/product-card"
-import { paymentProducts } from "@/lib/products"
+import { artProducts } from "@/lib/products"
 
 const mainSiteUrl = "https://servicioscreativos.online"
 const customPaymentHref =
@@ -11,57 +11,57 @@ const customPaymentHref =
 
 const trustPoints = [
   {
-    title: "Parte de Servicios Creativos",
-    text: "Artistheway funciona como la experiencia de pagos para proyectos digitales y creativos del estudio.",
+    title: "Arte digital original",
+    text: "Piezas creadas en estudio. Archivos JPG en alta resolución, listos para imprimir o usar digitalmente.",
     icon: Sparkles,
   },
   {
     title: "Pagos seguros con Stripe",
-    text: "Cada opción lleva directo a Stripe Checkout o a un link de pago privado, sin carrito ni pasos innecesarios.",
+    text: "Compra directa con Stripe Checkout. Sin carrito, sin crear cuenta, sin pasos innecesarios.",
     icon: ShieldCheck,
   },
   {
-    title: "Entrega digital",
-    text: "Arte digital, apps, automatizaciones, sistemas de IA, landing pages y entregas creativas se coordinan por canales acordados.",
+    title: "Descarga inmediata",
+    text: "Al completar el pago recibes acceso al archivo desde la página de confirmación y por email.",
     icon: LockKeyhole,
   },
 ]
 
 const steps = [
-  "Elige tu opción de pago",
-  "Paga de forma segura con Stripe",
-  "Envía los detalles o referencias de tu proyecto",
-  "Recibe tu arte digital, app, automatización o entrega de proyecto",
+  "Elige la pieza que te guste",
+  "Paga seguro con Stripe Checkout",
+  "Descarga el archivo en alta resolución",
+  "Imprime, enmarca o úsala como wallpaper",
 ]
 
 const faqs = [
   {
-    question: "¿Esto forma parte de Servicios Creativos?",
+    question: "¿Qué recibo al comprar?",
     answer:
-      "Sí. Artistheway es la experiencia de pagos de proyecto y arte digital conectada a Servicios Creativos.",
+      "Un archivo JPG en alta resolución (300 DPI), listo para imprimir hasta 24×36 pulgadas o usar digitalmente.",
   },
   {
-    question: "¿Esto es solo para arte digital?",
+    question: "¿La compra es para uso personal o comercial?",
     answer:
-      "No. También puedes usar esta página para pagar apps, automatizaciones, sistemas de IA, landing pages y trabajo creativo personalizado.",
+      "Uso personal por defecto. Para licencias comerciales escríbenos y armamos un acuerdo adecuado.",
   },
   {
-    question: "¿Es un producto físico?",
+    question: "¿Cómo recibo el archivo?",
     answer:
-      "No. Todo el trabajo se entrega digitalmente por email, link privado, workspace de proyecto o el canal de entrega acordado.",
+      "Después del pago, Stripe te lleva a la página de confirmación con el link de descarga. También enviamos copia por email.",
   },
   {
-    question: "¿Puedo usar esto para pagar un proyecto freelance?",
+    question: "¿Aceptan tarjetas internacionales?",
+    answer: "Sí. Stripe procesa tarjetas de crédito y débito de la mayoría de países.",
+  },
+  {
+    question: "¿Hacen trabajos por encargo?",
     answer:
-      "Sí. Esta página está diseñada para pagos simples de proyectos de Servicios Creativos a través de Stripe Checkout.",
+      "Sí. Servicios Creativos diseña arte, apps, automatizaciones y landings a medida. Escríbenos para cotizar.",
   },
   {
-    question: "¿Por qué hay un producto de $1?",
-    answer: "Es solamente para probar el flujo de pago de Stripe.",
-  },
-  {
-    question: "¿Dónde está la web principal de Servicios Creativos?",
-    answer: "Puedes visitarla en https://servicioscreativos.online.",
+    question: "¿Dónde está el estudio principal?",
+    answer: "Visita https://servicioscreativos.online para conocer el estudio.",
   },
 ]
 
@@ -75,31 +75,31 @@ export default function HomePage() {
             <div className="hero-copy">
               <p className="mb-6 flex items-center gap-3 text-xs uppercase tracking-[0.22em] text-[#66705e]">
                 <span className="h-px w-10 bg-[#879071]" />
-                Parte de Servicios Creativos
+                Galería · Arte digital
               </p>
               <h1 className="font-serif text-[clamp(3.1rem,6.5vw,5.9rem)] leading-[0.94] text-[#123018]">
-                Una forma hermosa de pagar tu <em className="font-serif italic">proyecto.</em>
+                Arte digital para <em className="font-serif italic">descargar.</em>
               </h1>
               <p className="mt-7 max-w-2xl text-base leading-7 text-[#283329] md:text-lg">
-                Paga de forma segura arte digital, apps, automatizaciones, sistemas de IA, landing pages y trabajo
-                creativo de Servicios Creativos mediante una experiencia limpia y simple con Stripe Checkout.
+                Piezas originales en alta resolución, listas para imprimir o usar como wallpaper. Compra segura
+                con Stripe — sin carrito, sin cuenta, descarga inmediata.
               </p>
 
               <div className="mt-8 flex flex-col gap-4 sm:flex-row">
                 <a href="#payment-options" className="studio-button studio-button--solid">
-                  <span>Ver opciones de pago</span>
+                  <span>Ver la galería</span>
                   <ArrowUpRight className="size-4" aria-hidden="true" />
                 </a>
                 <Link href={mainSiteUrl} className="studio-button studio-button--outline">
-                  <span>Visitar página principal</span>
+                  <span>Visitar el estudio</span>
                   <ArrowUpRight className="size-4" aria-hidden="true" />
                 </Link>
               </div>
 
               <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3 text-xs uppercase tracking-[0.16em] text-[#66705e]">
+                <span className="microline">JPG 300 DPI</span>
+                <span className="microline">Descarga inmediata</span>
                 <span className="microline">Pagos seguros con Stripe</span>
-                <span className="microline">Arte digital, apps y automatizaciones</span>
-                <span className="microline">art.servicioscreativos.online</span>
               </div>
             </div>
 
@@ -123,18 +123,18 @@ export default function HomePage() {
 
         <section id="payment-options" className="section-shell scroll-mt-28">
           <div className="section-heading">
-            <p className="section-kicker">Stripe Checkout directo</p>
+            <p className="section-kicker">Galería · Arte digital</p>
             <h2>
-              Opciones de pago <em>curadas.</em>
+              Piezas digitales <em>listas para descargar.</em>
             </h2>
             <p>
-              Cada tarjeta abre su propio link de Stripe. Sin carrito, sin perfiles de artista y sin lenguaje de
-              tienda física: solo pagos de proyecto claros para Servicios Creativos.
+              Cada pieza se entrega como archivo JPG en alta resolución (300 DPI), lista para imprimir o usar
+              digitalmente. Compra segura con Stripe — sin carrito, sin cuenta.
             </p>
           </div>
 
-          <div className="grid gap-5 lg:grid-cols-5">
-            {paymentProducts.map((product) => (
+          <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+            {artProducts.map((product) => (
               <ProductCard key={product.id} product={product} />
             ))}
           </div>

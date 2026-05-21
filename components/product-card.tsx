@@ -1,6 +1,7 @@
 "use client"
 
 import { useState } from "react"
+import Image from "next/image"
 import { ArrowUpRight, Loader2 } from "lucide-react"
 import type { PaymentProduct } from "@/lib/products"
 
@@ -38,14 +39,28 @@ export function ProductCard({ product }: ProductCardProps) {
     }
   }
 
+  const isArt = product.kind === "art"
+
   return (
     <article className="payment-card group">
-      <div className={`payment-card__art payment-card__art--${product.visual}`} aria-hidden="true">
-        <span className="payment-card__sun" />
-        <span className="payment-card__stone payment-card__stone--one" />
-        <span className="payment-card__stone payment-card__stone--two" />
-        <span className="payment-card__line" />
-      </div>
+      {isArt ? (
+        <div className="payment-card__art payment-card__art--image">
+          <Image
+            src={product.image}
+            alt={product.name}
+            fill
+            sizes="(min-width: 1024px) 33vw, 100vw"
+            className="object-cover"
+          />
+        </div>
+      ) : (
+        <div className={`payment-card__art payment-card__art--${product.visual}`} aria-hidden="true">
+          <span className="payment-card__sun" />
+          <span className="payment-card__stone payment-card__stone--one" />
+          <span className="payment-card__stone payment-card__stone--two" />
+          <span className="payment-card__line" />
+        </div>
+      )}
 
       <div className="payment-card__body">
         <div className="space-y-3">
