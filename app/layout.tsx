@@ -1,9 +1,6 @@
 import type React from "react"
 import type { Metadata } from "next"
-import { Playfair_Display, Inter } from "next/font/google"
-import { CartProvider } from "@/contexts/cart-context"
-import { ExitIntentProvider } from "@/components/exit-intent-provider"
-import Script from "next/script"
+import { Inter, Playfair_Display } from "next/font/google"
 import "./globals.css"
 
 const playfair = Playfair_Display({
@@ -19,10 +16,36 @@ const inter = Inter({
 })
 
 export const metadata: Metadata = {
-  title: "Artistheway - Authentic Chapaco Art from Tarija",
+  metadataBase: new URL("https://art.servicioscreativos.online"),
+  title: "Artistheway — Project Payments by Servicios Creativos",
   description:
-    "Discover and purchase authentic Chapaco art directly from talented artists in Tarija, Bolivia. Each piece tells a story of tradition, culture, and craftsmanship.",
-  generator: "v0.app",
+    "A beautiful way to pay for your project. Secure Stripe payments for digital art, apps, automations, AI systems, landing pages, and creative work by Servicios Creativos.",
+  alternates: {
+    canonical: "https://art.servicioscreativos.online",
+  },
+  openGraph: {
+    title: "Artistheway — Project Payments by Servicios Creativos",
+    description:
+      "Project Payments by Servicios Creativos. Secure Stripe payments for digital art, apps, automations, AI systems, landing pages, and creative work.",
+    url: "https://art.servicioscreativos.online",
+    siteName: "Artistheway",
+    type: "website",
+    images: [
+      {
+        url: "/images/artistheway-hero-bg.png",
+        width: 1600,
+        height: 900,
+        alt: "Project Payments by Servicios Creativos",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Artistheway — Project Payments by Servicios Creativos",
+    description:
+      "A beautiful way to pay for your project. Secure Stripe payments by Servicios Creativos.",
+    images: ["/images/artistheway-hero-bg.png"],
+  },
   icons: {
     icon: [
       {
@@ -52,19 +75,8 @@ export default function RootLayout({
   children: React.ReactNode
 }>) {
   return (
-    <html lang="en" className={`${playfair.variable} ${inter.variable} antialiased`}>
-      <head>
-        <link rel="icon" href="/images/artistheway-logo.png" />
-        <link rel="apple-touch-icon" href="/images/artistheway-logo.png" />
-        <Script src="https://js.stripe.com/v3/" strategy="beforeInteractive" />
-      </head>
-      <body>
-        <CartProvider>
-          <ExitIntentProvider>
-            {children}
-          </ExitIntentProvider>
-        </CartProvider>
-      </body>
+    <html lang="es" className={`${playfair.variable} ${inter.variable} antialiased`}>
+      <body>{children}</body>
     </html>
   )
 }

@@ -4,34 +4,32 @@
 @custom-variant dark (&:is(.dark *));
 
 :root {
-  /* Artistheway color palette inspired by Tarija's culture */
-  --chapaco-green: #3e6b48;
-  --vendimia-purple: #6a3b83;
-  --sunset-gold: #f2a65a;
-  --ceramic-clay: #c97d60;
-  --andean-white: #f8f8f4;
-  --midnight-black: #111111;
+  --chapaco-green: #294b2f;
+  --studio-ink: #142815;
+  --studio-paper: #f6f1e6;
+  --studio-paper-deep: #efe7d7;
+  --studio-line: #c9c0ad;
+  --studio-muted: #66705e;
 
-  /* Updated design tokens to use Artistheway colors */
-  --background: oklch(1 0 0);
-  --foreground: oklch(0.145 0 0);
-  --card: oklch(1 0 0);
-  --card-foreground: oklch(0.145 0 0);
-  --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.145 0 0);
-  --primary: oklch(0.205 0 0);
-  --primary-foreground: oklch(0.985 0 0);
-  --secondary: oklch(0.97 0 0);
-  --secondary-foreground: oklch(0.205 0 0);
-  --muted: oklch(0.97 0 0);
-  --muted-foreground: oklch(0.556 0 0);
-  --accent: oklch(0.97 0 0);
-  --accent-foreground: oklch(0.205 0 0);
+  --background: #f6f1e6;
+  --foreground: #142815;
+  --card: #f7f1e5;
+  --card-foreground: #142815;
+  --popover: #f7f1e5;
+  --popover-foreground: #142815;
+  --primary: #294b2f;
+  --primary-foreground: #fbf7ee;
+  --secondary: #efe7d7;
+  --secondary-foreground: #142815;
+  --muted: #ece5d8;
+  --muted-foreground: #66705e;
+  --accent: #dfe4d3;
+  --accent-foreground: #142815;
   --destructive: oklch(0.577 0.245 27.325);
   --destructive-foreground: oklch(0.577 0.245 27.325);
-  --border: oklch(0.922 0 0);
-  --input: oklch(0.922 0 0);
-  --ring: oklch(0.708 0 0);
+  --border: #c9c0ad;
+  --input: #c9c0ad;
+  --ring: #879071;
   --chart-1: oklch(0.646 0.222 41.116);
   --chart-2: oklch(0.6 0.118 184.704);
   --chart-3: oklch(0.398 0.07 227.392);
@@ -128,9 +126,21 @@
   }
   body {
     @apply bg-background text-foreground font-sans;
+    background-image:
+      linear-gradient(rgba(20, 40, 21, 0.035) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(20, 40, 21, 0.03) 1px, transparent 1px),
+      radial-gradient(circle at 20% 0%, rgba(135, 144, 113, 0.18), transparent 34rem);
+    background-size:
+      34px 34px,
+      34px 34px,
+      auto;
+    color: #142815;
   }
 
-  /* Typography hierarchy for Artistheway */
+  html {
+    scroll-behavior: smooth;
+  }
+
   h1,
   h2,
   h3,
@@ -147,5 +157,618 @@
 
   .glass-dark {
     @apply bg-black/10 backdrop-blur-md border border-black/20;
+  }
+}
+
+@layer components {
+  .nav-link {
+    position: relative;
+    transition: color 180ms ease;
+  }
+
+  .nav-link::after {
+    position: absolute;
+    right: 0;
+    bottom: -0.35rem;
+    left: 0;
+    height: 1px;
+    content: "";
+    background: currentColor;
+    opacity: 0;
+    transform: scaleX(0.45);
+    transform-origin: center;
+    transition:
+      opacity 180ms ease,
+      transform 180ms ease;
+  }
+
+  .nav-link:hover::after {
+    opacity: 0.8;
+    transform: scaleX(1);
+  }
+
+  .studio-button {
+    display: inline-flex;
+    min-height: 3rem;
+    align-items: center;
+    justify-content: center;
+    gap: 0.85rem;
+    border: 1px solid #294b2f;
+    padding: 0.82rem 1.2rem;
+    font-size: 0.92rem;
+    font-weight: 600;
+    line-height: 1;
+    text-align: center;
+    transition:
+      background 180ms ease,
+      color 180ms ease,
+      transform 180ms ease,
+      border-color 180ms ease;
+  }
+
+  .studio-button:hover {
+    transform: translateY(-1px);
+  }
+
+  .studio-button--solid {
+    background: #294b2f;
+    color: #fbf7ee;
+  }
+
+  .studio-button--solid:hover {
+    background: #1f3d25;
+  }
+
+  .studio-button--outline {
+    background: rgba(246, 241, 230, 0.42);
+    color: #142815;
+  }
+
+  .studio-button--outline:hover {
+    background: #e8e0ce;
+  }
+
+  .hero-section {
+    position: relative;
+    overflow: hidden;
+    border-bottom: 1px solid #c9c0ad;
+    background:
+      linear-gradient(90deg, rgba(246, 241, 230, 0.98) 0%, rgba(246, 241, 230, 0.84) 46%, rgba(246, 241, 230, 0.52) 100%),
+      url("/images/artistheway-hero-bg.png") center right / cover;
+  }
+
+  .hero-section::before {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    content: "";
+    background:
+      radial-gradient(circle at 74% 55%, rgba(135, 144, 113, 0.2), transparent 22rem),
+      linear-gradient(120deg, transparent 0 68%, rgba(221, 212, 194, 0.58) 68% 100%);
+    mix-blend-mode: multiply;
+  }
+
+  .hero-copy {
+    position: relative;
+    z-index: 2;
+  }
+
+  .microline {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.8rem;
+  }
+
+  .microline::before {
+    width: 2.35rem;
+    height: 1px;
+    content: "";
+    background: #879071;
+  }
+
+  .hero-art {
+    position: relative;
+    z-index: 1;
+    min-height: min(58vw, 42rem);
+    overflow: hidden;
+  }
+
+  .hero-art__mist {
+    position: absolute;
+    right: 10%;
+    bottom: 16%;
+    width: 70%;
+    height: 50%;
+    border-radius: 999px;
+    background:
+      radial-gradient(circle at 40% 40%, rgba(142, 156, 127, 0.42), transparent 44%),
+      radial-gradient(circle at 65% 52%, rgba(142, 156, 127, 0.3), transparent 54%);
+    filter: blur(16px);
+    opacity: 0.72;
+  }
+
+  .hero-art__print,
+  .hero-art__slab,
+  .hero-art__sphere,
+  .hero-art__ring,
+  .hero-art__tower,
+  .hero-art__cube,
+  .hero-art__leaf {
+    position: absolute;
+    filter: drop-shadow(0 24px 40px rgba(51, 45, 34, 0.18));
+  }
+
+  .hero-art__print {
+    background:
+      linear-gradient(90deg, rgba(255, 255, 255, 0.28), transparent),
+      url("/tarija-valley-landscape.png") center / cover,
+      #d6cbb8;
+    border: 1px solid rgba(102, 112, 94, 0.45);
+  }
+
+  .hero-art__print--back {
+    right: 40%;
+    bottom: 18%;
+    width: 15%;
+    height: 46%;
+    background-size: auto, cover;
+    filter: saturate(0.55) sepia(0.18) drop-shadow(0 24px 34px rgba(51, 45, 34, 0.16));
+  }
+
+  .hero-art__print--front {
+    right: 22%;
+    bottom: 14%;
+    width: 24%;
+    height: 54%;
+    background:
+      linear-gradient(90deg, rgba(255, 255, 255, 0.34), rgba(238, 228, 208, 0.28)),
+      linear-gradient(90deg, transparent 49%, rgba(92, 105, 84, 0.22) 49% 50%, transparent 50%),
+      linear-gradient(0deg, transparent 49%, rgba(92, 105, 84, 0.16) 49% 50%, transparent 50%),
+      #dfd4bf;
+  }
+
+  .hero-art__front::after {
+    content: "";
+  }
+
+  .hero-art__slab {
+    right: 34%;
+    bottom: 9%;
+    width: 30%;
+    height: 8%;
+    transform: skewX(-18deg);
+    background: linear-gradient(135deg, #c9bda8, #e0d7c6 48%, #a79984);
+  }
+
+  .hero-art__sphere {
+    right: 42%;
+    bottom: 18%;
+    width: 13%;
+    aspect-ratio: 1;
+    border-radius: 999px;
+    background:
+      radial-gradient(circle at 34% 28%, #eee6d7, #c9bda8 42%, #8e856f 100%);
+  }
+
+  .hero-art__ring {
+    right: 29%;
+    bottom: 16%;
+    width: 15%;
+    aspect-ratio: 1;
+    border-radius: 999px;
+    background:
+      radial-gradient(circle at 50% 50%, #876f49 0 10%, transparent 11%),
+      radial-gradient(circle at 36% 25%, #ece3d4, #cfc2aa 43%, #9b917a);
+  }
+
+  .hero-art__tower {
+    right: 8%;
+    bottom: 14%;
+    width: 9%;
+    height: 46%;
+    background:
+      linear-gradient(90deg, rgba(255, 255, 255, 0.26), transparent),
+      #cfc4b1;
+  }
+
+  .hero-art__cube {
+    right: 6%;
+    bottom: 8%;
+    width: 10%;
+    aspect-ratio: 1;
+    background:
+      linear-gradient(135deg, rgba(255, 255, 255, 0.13), transparent 36%),
+      #26442d;
+  }
+
+  .hero-art__leaf {
+    right: 3%;
+    top: 11%;
+    width: 55%;
+    height: 36%;
+    transform: rotate(7deg);
+    border-top: 5px solid #2c3f22;
+    border-radius: 80% 20% 0 0;
+  }
+
+  .hero-art__leaf::before,
+  .hero-art__leaf::after {
+    position: absolute;
+    top: 0;
+    left: 8%;
+    width: 88%;
+    height: 100%;
+    content: "";
+    background:
+      repeating-linear-gradient(105deg, transparent 0 1.15rem, rgba(39, 57, 31, 0.88) 1.2rem 1.32rem, transparent 1.38rem 2.5rem);
+    clip-path: polygon(0 0, 100% 0, 48% 100%);
+  }
+
+  .hero-art__leaf::after {
+    transform: translateY(15%) scaleX(0.82);
+    opacity: 0.48;
+  }
+
+  .trust-panel {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 1.5rem;
+    padding: 1.7rem 1.25rem;
+    border-bottom: 1px solid #c9c0ad;
+  }
+
+  .trust-panel + .trust-panel {
+    border-left: 0;
+  }
+
+  .section-shell {
+    max-width: 1500px;
+    margin: 0 auto;
+    padding: 4rem 1.25rem;
+  }
+
+  .section-heading {
+    display: grid;
+    gap: 1.2rem;
+    margin-bottom: 2rem;
+  }
+
+  .section-heading h2 {
+    max-width: 58rem;
+    font-family: var(--font-playfair), Georgia, serif;
+    font-size: clamp(2.4rem, 5vw, 5rem);
+    line-height: 0.98;
+    color: #142815;
+  }
+
+  .section-heading p:not(.section-kicker) {
+    max-width: 48rem;
+    font-size: 1rem;
+    line-height: 1.75;
+    color: #3f463d;
+  }
+
+  .section-kicker {
+    font-size: 0.76rem;
+    font-weight: 600;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: #66705e;
+  }
+
+  .payment-card {
+    display: grid;
+    min-width: 0;
+    overflow: hidden;
+    border: 1px solid #c9c0ad;
+    background: rgba(246, 241, 230, 0.72);
+    transition:
+      transform 180ms ease,
+      border-color 180ms ease,
+      background 180ms ease;
+  }
+
+  .payment-card:hover {
+    transform: translateY(-3px);
+    border-color: #879071;
+    background: rgba(249, 245, 237, 0.92);
+  }
+
+  .payment-card__art {
+    position: relative;
+    min-height: 10.25rem;
+    overflow: hidden;
+    border-bottom: 1px solid #c9c0ad;
+    background:
+      linear-gradient(90deg, rgba(246, 241, 230, 0.82), rgba(246, 241, 230, 0.18)),
+      var(--card-image, linear-gradient(135deg, #e5ddcb, #bdc5ac));
+    background-size: cover;
+    background-position: center;
+  }
+
+  .payment-card__art--test {
+    --card-image: url("/sacred-geometry-abstract.png");
+    filter: sepia(0.18) saturate(0.7);
+  }
+
+  .payment-card__art--deposit {
+    --card-image: url("/images/artistheway-bg-sq.jpg");
+    filter: sepia(0.18) saturate(0.55);
+  }
+
+  .payment-card__art--digital {
+    --card-image: url("/tarija-valley-landscape.png");
+    filter: sepia(0.14) saturate(0.65);
+  }
+
+  .payment-card__art--signature {
+    --card-image: url("/images/artistheway-hero-bg.png");
+    filter: sepia(0.18) saturate(0.55);
+  }
+
+  .payment-card__art--premium {
+    --card-image: url("/valley-flowers-painting.png");
+    filter: sepia(0.1) saturate(0.65);
+  }
+
+  .payment-card__sun,
+  .payment-card__stone,
+  .payment-card__line {
+    position: absolute;
+    pointer-events: none;
+  }
+
+  .payment-card__sun {
+    right: 12%;
+    bottom: 18%;
+    width: 34%;
+    aspect-ratio: 1;
+    border-radius: 999px;
+    background: rgba(41, 75, 47, 0.65);
+    mix-blend-mode: multiply;
+  }
+
+  .payment-card__stone--one {
+    right: 37%;
+    bottom: 9%;
+    width: 28%;
+    height: 16%;
+    transform: skewX(-18deg);
+    background: rgba(220, 211, 194, 0.78);
+  }
+
+  .payment-card__stone--two {
+    right: 7%;
+    bottom: 8%;
+    width: 17%;
+    aspect-ratio: 1;
+    background: rgba(31, 61, 37, 0.78);
+  }
+
+  .payment-card__line {
+    top: 0;
+    left: 12%;
+    width: 1px;
+    height: 100%;
+    background: rgba(20, 40, 21, 0.24);
+    transform: rotate(32deg);
+  }
+
+  .payment-card__body {
+    display: flex;
+    min-width: 0;
+    min-height: 19rem;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 1.25rem;
+    padding: 1.2rem;
+  }
+
+  .payment-card__body h3 {
+    min-width: 0;
+    overflow-wrap: break-word;
+  }
+
+  .payment-card__body .studio-button {
+    width: 100%;
+    min-height: 2.55rem;
+    min-width: 0;
+    justify-content: space-between;
+    padding: 0.72rem 0.8rem;
+    font-size: 0.78rem;
+  }
+
+  .how-section {
+    border-block: 1px solid #c9c0ad;
+    background:
+      linear-gradient(90deg, rgba(241, 234, 220, 0.88), rgba(246, 241, 230, 0.94)),
+      url("/tarija-valley-landscape.png") left bottom / 34rem auto no-repeat;
+  }
+
+  .step-card {
+    min-height: 14rem;
+    border-left: 1px solid #c9c0ad;
+    padding-left: 1.4rem;
+  }
+
+  .step-card span {
+    font-family: var(--font-playfair), Georgia, serif;
+    font-size: 2.25rem;
+    line-height: 1;
+    color: #294b2f;
+  }
+
+  .step-card h3 {
+    margin-top: 1rem;
+    font-family: var(--font-inter), system-ui, sans-serif;
+    font-size: 1rem;
+    font-weight: 600;
+    line-height: 1.45;
+    color: #142815;
+  }
+
+  .custom-payment {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+    align-items: flex-start;
+    justify-content: space-between;
+    border: 1px solid #c9c0ad;
+    background:
+      linear-gradient(110deg, rgba(246, 241, 230, 0.95) 0%, rgba(246, 241, 230, 0.78) 56%, rgba(223, 228, 211, 0.64) 100%),
+      url("/images/artistheway-hero-bg.png") right center / cover;
+    padding: clamp(1.4rem, 4vw, 3.3rem);
+  }
+
+  .faq-grid {
+    display: grid;
+    gap: 2rem;
+  }
+
+  .faq-item {
+    border: 1px solid #c9c0ad;
+    background: rgba(246, 241, 230, 0.68);
+  }
+
+  .faq-item summary {
+    display: flex;
+    cursor: pointer;
+    list-style: none;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.5rem;
+    padding: 1.1rem 1.2rem;
+    font-weight: 600;
+    color: #142815;
+  }
+
+  .faq-item summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .faq-item p {
+    border-top: 1px solid #d7cfbe;
+    padding: 1rem 1.2rem 1.2rem;
+    color: #3f463d;
+    line-height: 1.7;
+  }
+}
+
+@media (min-width: 768px) {
+  @layer components {
+    .trust-panel {
+      min-height: 9.5rem;
+      padding: 2rem;
+      border-bottom: 0;
+    }
+
+    .trust-panel + .trust-panel {
+      border-left: 1px solid #c9c0ad;
+    }
+
+    .section-shell {
+      padding: 5rem 2rem;
+    }
+
+    .section-heading {
+      grid-template-columns: minmax(0, 0.76fr) minmax(20rem, 0.48fr);
+      align-items: end;
+    }
+
+    .section-heading .section-kicker {
+      grid-column: 1 / -1;
+    }
+
+    .custom-payment {
+      flex-direction: row;
+      align-items: center;
+    }
+
+    .faq-grid {
+      grid-template-columns: 0.55fr 1fr;
+    }
+  }
+}
+
+@media (max-width: 1023px) {
+  @layer components {
+    .hero-section {
+      background:
+        linear-gradient(180deg, rgba(246, 241, 230, 0.98) 0%, rgba(246, 241, 230, 0.88) 66%, rgba(246, 241, 230, 0.62) 100%),
+        url("/images/artistheway-bg-sq.jpg") center bottom / cover;
+    }
+
+    .hero-art {
+      min-height: 25rem;
+    }
+  }
+}
+
+@media (max-width: 640px) {
+  @layer components {
+    .studio-button {
+      width: 100%;
+      justify-content: space-between;
+      padding-inline: 1rem;
+    }
+
+    .hero-art {
+      min-height: 21rem;
+    }
+
+    .hero-art__leaf {
+      right: -18%;
+      top: 4%;
+      width: 86%;
+    }
+
+    .hero-art__print--back {
+      right: 46%;
+      width: 18%;
+    }
+
+    .hero-art__print--front {
+      right: 20%;
+      width: 34%;
+    }
+
+    .hero-art__tower {
+      right: 2%;
+      width: 14%;
+    }
+
+    .hero-art__cube {
+      right: 0;
+      width: 15%;
+    }
+
+    .hero-art__sphere {
+      right: 48%;
+      width: 18%;
+    }
+
+    .hero-art__ring {
+      right: 28%;
+      width: 20%;
+    }
+
+    .payment-card {
+      grid-template-columns: 0.92fr 1.08fr;
+    }
+
+    .payment-card__art {
+      min-height: auto;
+      border-right: 1px solid #c9c0ad;
+      border-bottom: 0;
+    }
+
+    .payment-card__body {
+      min-height: 15.5rem;
+      padding: 1rem;
+    }
+
+    .payment-card__body .studio-button {
+      font-size: 0.82rem;
+    }
   }
 }
