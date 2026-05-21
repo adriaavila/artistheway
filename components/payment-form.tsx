@@ -70,18 +70,39 @@ function InnerForm({ amountLabel, returnUrl }: { amountLabel: string; returnUrl:
 
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault()
-    if (!stripe || !elements) return
+    if (!stripe || !elements) {
+      setError("Stripe aún no se carga. Recarga la página.")
+      return
+    }
 
     setSubmitting(true)
     setError(null)
 
-    const { error: stripeError } = await stripe.confirmPayment({
-      elements,
-      confirmParams: { return_url: returnUrl },
-    })
+    try {
+      const { error: submitError } = await elements.submit()
+      if (submitError) {
+        setError(submitError.message ?? "Completa los datos de la tarjeta.")
+        setSubmitting(false)
+        return
+      }
 
-    if (stripeError) {
-      setError(stripeError.message ?? "No se pudo procesar el pago.")
+      const finalReturnUrl =
+        returnUrl.startsWith("http")
+          ? returnUrl
+          : `${window.location.origin}${returnUrl}`
+
+      const { error: stripeError } = await stripe.confirmPayment({
+        elements,
+        confirmParams: { return_url: finalReturnUrl },
+      })
+
+      if (stripeError) {
+        setError(stripeError.message ?? "No se pudo procesar el pago.")
+        setSubmitting(false)
+      }
+    } catch (err) {
+      console.error("[payment-form] confirm error:", err)
+      setError(err instanceof Error ? err.message : "Error inesperado.")
       setSubmitting(false)
     }
   }
