@@ -38,7 +38,7 @@ export const paymentProducts: PaymentProduct[] = [
     id: "creative-project-deposit",
     name: "Depósito para proyecto creativo",
     price: 100,
-    description: "Un depósito simple para iniciar un proyecto creativo o técnico pequeño con Servicios Creativos.",
+    description: "Un depósito simple para iniciar un proyecto creativo o técnico con Servicios Creativos.",
     deliveryNote: "Pago de proyecto",
     cta: "Pagar con Stripe",
     featured: true,

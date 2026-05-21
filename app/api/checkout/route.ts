@@ -44,6 +44,7 @@ export async function POST(request: Request) {
             product_data: {
               name: product.name,
               description: product.description,
+              images: product.image ? [new URL(product.image, origin).toString()] : undefined,
             },
           },
         },
