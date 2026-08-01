@@ -2,48 +2,32 @@
 
 Ecommerce editorial para una colección de pinturas y fotografía inspirada en la herencia cultural de **Tarija, Bolivia**.
 
-## Qué es este proyecto
+**En vivo:** https://artistheway.vercel.app · **Categoría:** Web · ecommerce · **Estado:** en producción
 
-Artistheway es una experiencia de comercio visual donde arte, narrativa y herencia cultural conviven en una misma interfaz. El proyecto combina catálogo, storytelling de marca y presentación curada de obras.
+## El problema
 
-## El reto
+Vender arte en una plantilla de tienda genérica destruye el valor percibido de la obra. El reto fue
+**construir una tienda que vendiera piezas artísticas sin sentirse como un ecommerce**, equilibrando
+identidad cultural, presentación comercial, navegación por catálogo y una atmósfera visual capaz de
+sostener el precio.
 
-El reto principal fue **construir una tienda que vendiera piezas artísticas sin sentirse como un ecommerce genérico**.
+## Cómo se resolvió
 
-Había que lograr equilibrio entre:
-
-- identidad cultural
-- presentación comercial
-- navegación por catálogo
-- una atmósfera visual capaz de sostener el valor percibido de las obras
-
-## Cómo lo resolví
-
-- Diseñé una home con fuerte dirección visual y narrativa de marca.
-- Organicé el catálogo en colecciones y categorías para facilitar exploración.
-- Trabajé el diseño de producto para que cada pieza se sintiera curada, no listada de forma mecánica.
-- Combiné componentes de ecommerce con una estética editorial y artística.
+- Home con fuerte dirección visual y narrativa de marca.
+- Catálogo organizado en colecciones y categorías para facilitar la exploración.
+- Ficha de producto diseñada para que cada pieza se sienta curada, no listada.
+- Componentes de ecommerce combinados con una estética editorial y artística.
+- Checkout con Stripe.
 
 ## Stack
 
-- Next.js
-- React
-- TypeScript
-- Tailwind CSS
-- Stripe
-- Three.js / React Three Fiber
-- v0
-- Vercel
+Next.js · React · TypeScript · Tailwind CSS · Stripe · Three.js / React Three Fiber · Vercel
 
-## Lo que hace valioso este proyecto
+## Por qué está en el portafolio
 
-Este proyecto demuestra la capacidad de diseñar ecommerce con identidad: **una tienda que no solo vende, sino que construye universo de marca y contexto cultural alrededor del producto**.
-
-## Aprendizajes
-
-- En proyectos creativos, la dirección visual impacta directamente la percepción de valor.
-- El storytelling puede mejorar conversión cuando está integrado al recorrido de compra.
-- Un ecommerce cultural necesita equilibrio entre catálogo y narrativa.
+Demuestra ecommerce con identidad: una tienda que no solo vende, sino que construye universo de
+marca y contexto cultural alrededor del producto. Donde el margen depende del valor percibido,
+la dirección de arte **es** la conversión.
 
 ## Desarrollo local
 
@@ -52,6 +36,7 @@ npm install
 npm run dev
 ```
 
-## Enlace del proyecto
+---
 
-- Repositorio: https://github.com/adriaavila/artistheway
+**Construido por [creativ3](https://allok.fun)** — software y automatización para negocios.
+[Ver el portafolio](https://allok.fun/projects) · [Pedir cotización](https://allok.fun/cotizar)
